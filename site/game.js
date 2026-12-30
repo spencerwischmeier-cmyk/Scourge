@@ -6,7 +6,7 @@ for(const s of 'SC')for(let v=2;v<=14;v++)DECK.push({s,v});
 for(const s of 'DH')for(let v=2;v<=10;v++)DECK.push({s,v});
 const isM=c=>c.s==='S'||c.s==='C', nm=c=>RK(c.v)+GL[c.s]+'\uFE0E';
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('scoundrel.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('scoundrel.'+k,JSON.stringify(v))}catch{}}};
-const opt=Object.assign({sound:true,hint:true,strict:false},ls.get('opt',{}));
+const opt=Object.assign({sound:true,music:true,loud:true,hint:true,strict:false},ls.get('opt',{}));
 const stat=Object.assign({runs:0,wins:0,best:null,streak:0},ls.get('stats',{}));
 
 const els=DECK.map((c,i)=>{const b=document.createElement('button');b.className='card';b.tabIndex=-1;b.innerHTML=`<span class="in">${face(c)}${BACK}</span><span class="tag"></span>`;b.onclick=e=>{e.stopPropagation();tap(i)};$('cards').append(b);return b});
@@ -33,10 +33,12 @@ function score(){if(S.over==='win')return S.hp+(S.hp===20&&DECK[S.last].s==='H'?
 
 /* ---------- sound ---------- */
 let ac;
-function wake(){if(!opt.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch{}}
+function wake(){if(!opt.sound&&!opt.music){if(ac)emit('audio',{ac,opt});return}try{const fresh=!ac;ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running'&&!document.hidden)ac.resume().catch(()=>{});if(fresh)emit('audio',{ac,opt})}catch{}}
 function tone(f,t,o={}){if(!ac||!opt.sound)return;const s=ac.currentTime+(o.at||0),a=ac.createOscillator(),g=ac.createGain();a.type=o.type||'triangle';a.frequency.setValueAtTime(f,s);if(o.to)a.frequency.exponentialRampToValueAtTime(o.to,s+t);g.gain.setValueAtTime(o.v||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+t);a.connect(g).connect(ac.destination);a.start(s);a.stop(s+t)}
 function noise(t,f,v,at=0){if(!ac||!opt.sound)return;const n=Math.ceil(ac.sampleRate*t),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;g.gain.value=v;s.connect(q).connect(g).connect(ac.destination);s.start(ac.currentTime+at)}
-const snd={flip:n=>{for(let i=0;i<n;i++)noise(.07,2600,.5,i*.08)},hit:()=>{tone(150,.25,{to:50,v:.4});noise(.15,500,.7)},block:()=>{tone(1300,.2,{to:900,v:.12,type:'square'});noise(.08,4000,.5)},equip:()=>{tone(500,.12,{v:.12});tone(900,.3,{at:.08,v:.12})},drink:()=>[330,440,560].forEach((f,i)=>tone(f,.16,{at:i*.09,v:.18,type:'sine'})),avoid:()=>noise(.35,900,.6),win:()=>[392,494,587,784].forEach((f,i)=>tone(f,.45,{at:i*.13,v:.18})),dead:()=>[220,185,147,98].forEach((f,i)=>tone(f,.5,{at:i*.2,v:.22}))};
+const synth={flip:n=>{for(let i=0;i<n;i++)noise(.07,2600,.5,i*.08)},hit:()=>{tone(150,.25,{to:50,v:.4});noise(.15,500,.7)},block:()=>{tone(1300,.2,{to:900,v:.12,type:'square'});noise(.08,4000,.5)},equip:()=>{tone(500,.12,{v:.12});tone(900,.3,{at:.08,v:.12})},drink:()=>[330,440,560].forEach((f,i)=>tone(f,.16,{at:i*.09,v:.18,type:'sine'})),avoid:()=>noise(.35,900,.6),win:()=>[392,494,587,784].forEach((f,i)=>tone(f,.45,{at:i*.13,v:.18})),dead:()=>[220,185,147,98].forEach((f,i)=>tone(f,.5,{at:i*.2,v:.22}))};
+const snd=new Proxy(synth,{get:(o,k)=>x=>{if(!(SC.snd&&SC.snd(k,x)))o[k]?.(x)}});
+synth.tick=()=>tone(700,.05,{v:.05});
 function rumble(t,s){if(!pad)return;for(const g of navigator.getGamepads?.()||[])g?.vibrationActuator?.playEffect?.('dual-rumble',{duration:t,strongMagnitude:s,weakMagnitude:s}).catch?.(()=>{})}
 
 /* ---------- drawing ---------- */
@@ -89,7 +91,7 @@ function pop(t,col,id){const p=$('pop'),r=els[id].getBoundingClientRect(),s=$('s
 /* ---------- play ---------- */
 const save=()=>ls.set('game',S);
 function first(){return S.room.findIndex(x=>x!==null)}
-function tap(id){wake();setPad(false);const i=S.room.indexOf(id);if(i<0||busy||S.over||roomDone())return;if(sel===i){const x=actions(id).list[0];if(x.d<0&&-x.d>=S.hp)return;act(0);return}sel=i;tone(700,.05,{v:.05});draw();emit('select',{id,el:els[id]})}
+function tap(id){wake();setPad(false);const i=S.room.indexOf(id);if(i<0||busy||S.over||roomDone())return;if(sel===i){const x=actions(id).list[0];if(x.d<0&&-x.d>=S.hp)return;act(0);return}sel=i;snd.tick();draw();emit('select',{id,el:els[id]})}
 function act(n){if(busy||S.over||sel<0||S.room[sel]===null)return;const id=S.room[sel],x=actions(id).list[n];if(!x)return;wake();
  const at=sel,c=DECK[id],kind=isM(c)?x.w?'weapon':'bare':c.s==='D'?'equip':S.potion?'waste':'drink',before=JSON.stringify(S);
  const ev={kind,id,el:els[id],card:c,weaponId:S.weapon,weaponEl:S.weapon===null?null:els[S.weapon],amount:x.d,blocked:x.w?Math.min(c.v,DECK[S.weapon].v):0,lethal:x.d<0&&-x.d>=S.hp};
@@ -128,12 +130,12 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 for(const i of ['title','end'])$(i).addEventListener('cancel',e=>e.preventDefault());
 $('help').onclick=$('tHelp').onclick=$('oHelp').onclick=()=>{$('opts').close();show('rules')};$('menu').onclick=()=>show('opts');$('undo').onclick=undoLast;
 $('oNew').onclick=$('again').onclick=()=>{wake();start()};$('same').onclick=()=>{wake();start(S.start)};
-for(const [i,k] of [['oSound','sound'],['oHint','hint'],['oStrict','strict']]){$(i).checked=opt[k];$(i).onchange=()=>{opt[k]=$(i).checked;ls.set('opt',opt);if(k==='strict'){S.strict=opt.strict;undo=[];save()}wake();draw()}}
+for(const [i,k] of [['oMusic','music'],['oSound','sound'],['oLoud','loud'],['oHint','hint'],['oStrict','strict']]){$(i).checked=opt[k];$(i).onchange=()=>{opt[k]=$(i).checked;ls.set('opt',opt);if(k==='strict'){S.strict=opt.strict;undo=[];save()}wake();emit('audio',{ac,opt,change:true});draw()}}
 $('stage').onclick=()=>{if(sel>=0&&!pad){sel=-1;draw()}};
 
 /* ---------- controller and keyboard ---------- */
 function setPad(v){if(pad!==v){pad=v;document.body.classList.toggle('pad',v);emit('pad',{on:v})}}
-function move(dx,dy){if(busy||S.over)return;if(sel<0){sel=first();draw();return}const x=sel%cols,y=Math.floor(sel/cols),rows=4/cols;let best=-1,bd=99;S.room.forEach((id,j)=>{if(id===null||j===sel)return;const ax=j%cols-x,ay=Math.floor(j/cols)-y,f=dx?ax*dx:ay*dy;if(f<=0)return;const s=f+2*Math.abs(dx?ay:ax);if(s<bd){bd=s;best=j}});if(best>=0){sel=best;tone(700,.05,{v:.05});draw();emit('select',{id:S.room[sel],el:els[S.room[sel]]})}}
+function move(dx,dy){if(busy||S.over)return;if(sel<0){sel=first();draw();return}const x=sel%cols,y=Math.floor(sel/cols),rows=4/cols;let best=-1,bd=99;S.room.forEach((id,j)=>{if(id===null||j===sel)return;const ax=j%cols-x,ay=Math.floor(j/cols)-y,f=dx?ax*dx:ay*dy;if(f<=0)return;const s=f+2*Math.abs(dx?ay:ax);if(s<bd){bd=s;best=j}});if(best>=0){sel=best;snd.tick();draw();emit('select',{id:S.room[sel],el:els[S.room[sel]]})}}
 function menuMove(d,n){const f=[...d.querySelectorAll('button,input')].filter(e=>!e.disabled);if(d.id==='rules'){d.scrollBy({top:n*140,behavior:'smooth'});return}f[(f.indexOf(document.activeElement)+n+f.length)%f.length].focus()}
 function cmd(k){const d=top();
  if(d){if(k==='up')menuMove(d,-1);else if(k==='down')menuMove(d,1);else if(k==='ok'){const e=document.activeElement;(d.contains(e)&&e!==d?e:d.querySelector('.btn.hot')).click()}else if((k==='back'||k==='menu')&&(d.id==='rules'||d.id==='opts'))d.close();return}
@@ -154,6 +156,7 @@ function boot(h){const g=h&&h.start?h:ls.get('game',null);const ok=g&&Array.isAr
  S=ok?g:fresh();if(!ok||roomDone()||!live().length)deal();save();draw();document.fonts?.ready.then(draw);
  $('go').textContent=ok&&(S.no>1||S.faced)?`Continue from room ${S.no}`:'Enter the dungeon';$('go').onclick=()=>{wake();$('title').close();sel=pad?first():-1;snd.flip(4);draw()};
  if(!(h&&h.start))show('title');new ResizeObserver(draw).observe($('stage'));poll()}
+addEventListener('pointerdown',wake,true);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(d=>boot(d)):boot(hot?.data);
 }

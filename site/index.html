@@ -184,7 +184,9 @@ label.row span{flex:1}label.row small{display:block;color:var(--mist);font-size:
 
 <dialog id="opts" aria-label="Menu"><div class="pg"><h2>Menu</h2>
 <div class="stats" id="stats"></div>
-<label class="row" for="oSound"><span>Sound</span><input type="checkbox" id="oSound"></label>
+<label class="row" for="oMusic"><span>Music</span><input type="checkbox" id="oMusic"></label>
+<label class="row" for="oSound"><span>Sound effects</span><input type="checkbox" id="oSound"></label>
+<label class="row" for="oLoud"><span>Play in silent mode<small>On iPhone, sound plays even with the ringer off. It pauses other music.</small></span><input type="checkbox" id="oLoud"></label>
 <label class="row" for="oHint"><span>Damage hints on cards<small>Shows what each card will cost or give you</small></span><input type="checkbox" id="oHint"></label>
 <label class="row" for="oStrict"><span>Stricter weapon wear<small>A used weapon needs a monster lower than its last kill, not equal</small></span><input type="checkbox" id="oStrict"></label>
 <button class="btn hot" data-close>Back to the dungeon</button><button class="btn" id="oHelp">How to play</button><button class="btn" id="oNew">Abandon this run and start over</button></div></dialog>
@@ -198,6 +200,8 @@ label.row span{flex:1}label.row small{display:block;color:var(--mist);font-size:
 <script src="combat.js"></script>
 <script src="motion.js"></script>
 <script src="ui.js"></script>
+<script src="audio-data.js"></script>
+<script src="audio.js"></script>
 <script src="game.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>

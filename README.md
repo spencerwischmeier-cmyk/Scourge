@@ -27,5 +27,6 @@ Everything is in `site/`. There are no libraries and no build step: open it thro
 - `scene.js`, `scene.css` the dungeon
 - `combat.js`, `combat.css` attacks and hits
 - `motion.js`, `motion.css` dealing, shuffling, equipping and drinking
+- `audio.js`, `audio-data.js`, `audio/` music and sound effects (made with ElevenLabs)
 - `ui.js`, `ui.css` health die, buttons, menus and end screens
 - `sw.js`, `manifest.webmanifest` offline play and Home Screen install
