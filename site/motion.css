@@ -1,0 +1,43 @@
+/* owner: motion
+   .card transform is set by game.js; this file owns how it gets there. Per-move timing comes in through
+   --mt (duration) --me (easing) --md (delay) for the card and --ft --fe --fd for the flip.
+   Extra lift, spin and squash use the separate translate/rotate/scale properties on .in, so they stack
+   with the flip, with the selected pose and with whatever combat does to .in's transform. */
+#cards{--mt:.4s;--me:cubic-bezier(.3,.7,.2,1);--md:0s;--ft:.36s;--fe:cubic-bezier(.4,0,.3,1);--fd:0s}
+#cards .card{transition:transform var(--mt) var(--me) var(--md)}
+#cards .card .in{transition:transform var(--ft) var(--fe) var(--fd),scale .16s cubic-bezier(.3,.7,.3,1)}
+#cards .card.mv{z-index:var(--mz)!important}
+#cards .card.mv .tag{opacity:0;transition-duration:.05s}
+#cards .card.sel .in{transform:translateY(-9px) scale(1.045) rotate(-1.1deg)}
+#cards .card.live:active .in{scale:.955;transition-duration:var(--ft),.06s}
+@media (hover:hover){#cards .card.live:not(.sel):not(.mv):hover .in{transform:translateY(-5px) rotate(.5deg)}}
+@media (hover:none){#cards .card.live:not(.sel):hover .in{transform:none}}
+
+/* idle: a breath, each card on its own clock */
+#cards .card.live:not(.sel):not(.mv) .in{animation:m-idle 4.4s 1s ease-in-out infinite}
+#cards .card.live:nth-child(4n+1):not(.sel):not(.mv) .in{animation-duration:5.1s;animation-delay:1.6s}
+#cards .card.live:nth-child(4n+2):not(.sel):not(.mv) .in{animation-duration:4.7s;animation-delay:2.3s}
+#cards .card.live:nth-child(4n+3):not(.sel):not(.mv) .in{animation-duration:5.6s;animation-delay:.7s}
+@keyframes m-idle{50%{translate:0 -2.5px;rotate:.35deg}}
+
+/* cast shadow under a lifted card; only its transform and opacity move */
+.m-sh{position:absolute;inset:4% 3% 0;z-index:-1;border-radius:9%;background:#04161a;box-shadow:0 0 14px 7px #04161a;opacity:0;pointer-events:none}
+
+/* overlays that ride on a card */
+.m-on{position:absolute;inset:0;border-radius:7%;overflow:hidden;pointer-events:none;transform:translateZ(.6px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.m-on>i{position:absolute;display:block}
+.m-glint>i{top:-20%;bottom:-20%;left:-60%;width:46%;background:linear-gradient(90deg,#fff0 0,#fff0 8%,#fffbe87a 8%,#fffbe87a 62%,#fff0 62%,#fff0 74%,#fffbe85c 74%,#fffbe85c 88%,#fff0 88%)}
+.m-gold>i{background:linear-gradient(90deg,#e8b93e00 0,#e8b93e00 6%,#e8b93e9e 6%,#e8b93e9e 20%,#fff6d8d9 20%,#fff6d8d9 66%,#fff0 66%,#fff0 76%,#e8b93e9e 76%,#e8b93e9e 90%,#fff0 90%)}
+.m-liq>svg{position:absolute;left:-8%;top:0;width:116%;height:112%;border-radius:0;backface-visibility:visible;-webkit-backface-visibility:visible}
+.m-grey{background:#5f706e;opacity:0}
+.m-crack>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#1a2023;stroke-width:1.6;stroke-linejoin:round}
+
+/* loose bits */
+#m-lo{z-index:119}#m-top{z-index:4}
+.m-b{position:absolute;left:0;top:0;pointer-events:none}
+.m-ring{border:3px solid #e8b93e;border-radius:8px}
+.m-ring.bone{border-color:#f6efe0;border-width:2px}
+.m-puff{border-radius:50%}
+.m-gain{overflow:hidden;border-radius:2px}
+.m-gain>i{position:absolute;top:-4px;bottom:-4px;left:0;width:26px;background:#fff1e6;transform:skewX(-22deg)}
+@media (prefers-reduced-motion:reduce){#m-lo,#m-top,.m-sh,.m-on{display:none}#cards .card.sel .in{transform:translateY(-9px) scale(1.045)}}
