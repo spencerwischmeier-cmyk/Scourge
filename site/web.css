@@ -1,4 +1,13 @@
 /* Full-screen phones: keep the game clear of the notch, status bar and home bar */
-#app{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-#title .poster{padding-top:calc(clamp(18px,5vh,56px) + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}
-@media (orientation:landscape) and (max-height:520px){#title .poster{padding:calc(14px + env(safe-area-inset-top)) calc(28px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(28px + env(safe-area-inset-left))}}
+:root{--top:env(safe-area-inset-top,0px)}
+/* An iPhone Home Screen app gets a page one status bar too short until the document itself
+   is as tall as the screen (WebKit bug 301108). iOS 26 also blurs the strip just under the
+   status bar, so the top bar starts a little lower there. */
+html.home{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)));overflow:visible;overscroll-behavior:none;
+  --top:calc(env(safe-area-inset-top,0px) + min(env(safe-area-inset-top,0px)*.5,28px))}
+html.home body{overflow:visible}
+html.home #app{position:fixed;inset:0;height:auto;overflow:hidden}
+#app{background:#a9d3ce;padding:var(--top) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+dialog:not(#title){max-height:calc(100% - 24px - 2*var(--top))}
+#title .poster{padding-top:calc(clamp(18px,5vh,56px) + var(--top));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+@media (orientation:landscape) and (max-height:520px){#title .poster{padding:calc(14px + var(--top)) calc(28px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(28px + env(safe-area-inset-left,0px))}}
