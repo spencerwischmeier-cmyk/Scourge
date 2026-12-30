@@ -29,7 +29,7 @@ SC.snd=(n,x)=>{if(!strip||!opt.sound||!ac)return false;switch(n){
  case'flip':deal(x);break;case'tick':hit('card',.45,0,1.35);break;case'hit':break;case'block':hit('clang');break;case'equip':hit('draw');break;
  case'drink':hit('drink');hit('heal',.9,.35);break;case'avoid':hit('steps');break;case'win':hit('coins',.9,.1);break;case'dead':break;case'click':hit('click',.8);break;default:return false}return true};
 const VOICE={11:'J',12:'Q',13:'K',14:'A'};
-SC.on('act',e=>{if(!strip)return;if(e.kind==='weapon')hit('slash',e.weaponId!==null?.85:1,.03);else if(e.kind==='bare')hit('punch',1,.09);
+SC.on('act',e=>{if(!strip)return;if(e.kind==='weapon')hit('slash',e.weaponId!==null?.85:1,.11);else if(e.kind==='bare')hit('punch',1,.16);
  if(e.kind==='weapon'||e.kind==='bare'){const c=e.card;if(VOICE[c.v])hit(VOICE[c.v]+c.s,1,.1,1);else if(e.amount<0||Math.random()<.5)hit(c.s==='S'?'bat':'beast',.7,.1,1.12-c.v*.03)}});
 SC.on('resolved',e=>{if(e.kind==='waste')hit('spill');if(e.amount<0&&(e.kind==='weapon'||e.kind==='bare')){const d=-e.amount;hit('grunt',Math.min(1,.55+d*.05),.05);if(d>=8)hit('boom',Math.min(1,.45+d*.04));else if(e.kind==='weapon')hit('punch',.6)}});
 SC.on('hp',e=>{hp=e.to;hit('dice',.55,.08);mood()});

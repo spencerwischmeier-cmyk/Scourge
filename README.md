@@ -25,7 +25,8 @@ Everything is in `site/`. There are no libraries and no build step: open it thro
 - `bus.js` events between the rules and the visuals
 - `art.js` the cards: names, pictures, text
 - `battle.js`, `battle.css` the battle scene, every attack, and the painted look
-- `img/` paintings (made with ElevenLabs image generation, then cut out)
+- `puppet.js` bends the fighters every frame (WebGL), with springs for movement; `rogue-data.js` says where each frame of the rogue is
+- `img/` paintings; `rogue*.webp` are the rogue's animation frames (Higgsfield video from the painted key poses in `tools/`, packed by `tools/rogue-pack.py`) (made with ElevenLabs image generation, then cut out)
 - `motion.js`, `motion.css` dealing, shuffling, equipping and drinking
 - `audio.js`, `audio-data.js`, `audio/` music and sound effects (made with ElevenLabs)
 - `ui.js`, `ui.css` health die, buttons, menus and end screens

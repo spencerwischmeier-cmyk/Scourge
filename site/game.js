@@ -116,7 +116,7 @@ function finish(){const sc=score(),win=S.over==='win';if(!S.counted){S.counted=t
  $('eT').textContent=win?'You made it out':'You died in room '+S.no;$('score').textContent=sc<0?'−'+-sc:sc;
  const b=win&&sc>S.hp?`20 health plus ${sc-20} for a last-card potion.`:win?`Your score is the ${S.hp} health you had left.`:`${name(DECK[S.killer])} (${nm(DECK[S.killer])}) finished you. The monsters still in the dungeon pile add up to ${-sc}.`;
  $('eB').textContent=`${b} You killed ${S.kills} of 26 monsters.${stat.nb&&stat.runs>1?' That is your best score yet.':''}`;
- $('endart').innerHTML='';$('end').style.setProperty('--who',`url(${win?'img/d097e173/hero.webp':pic(DECK[S.killer===null?0:S.killer])})`);
+ $('endart').innerHTML='';$('end').style.setProperty('--who',`url(${win?'img/6e4fc4b1/hero.webp':pic(DECK[S.killer===null?0:S.killer])})`);
  const wait=Math.min(2600,Math.max(700,emit(win?'win':'dead',{score:sc,hp:S.hp,killer:S.killer,killerEl:S.killer===null?null:els[S.killer],room:S.no})));
  setTimeout(()=>{win?snd.win():snd.dead();if(!win)rumble(500,1);show('end')},wait)}
 function start(order){clearTimeout(timer);closeAll();S=fresh(order);undo=[];sel=-1;busy=true;const wait=Math.min(1200,Math.max(380,emit('start',{els})));draw();timer=setTimeout(()=>{dealOut(4)},wait)}

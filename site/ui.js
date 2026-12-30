@@ -18,7 +18,7 @@ cup:`<path d="M5.5 4.5H2.5C2.5 9 4 11 7 11.5M18.5 4.5H21.5C21.5 9 20 11 17 11.5"
 pad:`<path d="M6.5 6H17.5C21 6 23 13 22.5 17 22.2 19.5 19.5 19.8 18 17.5L16.5 15.5H7.5L6 17.5C4.5 19.8 1.8 19.5 1.5 17 1 13 3 6 6.5 6Z" fill="${B}"/><path d="M15 6H17.5C21 6 23 13 22.5 17 22.2 19.5 19.5 19.8 18 17.5L16.5 15.5H13C15 12.5 15.7 9.5 15 6Z" fill="${D}"/><path d="M7.5 8.5V13M5.25 10.75H9.75" stroke="${K}" stroke-width="1.7"/><circle cx="16.7" cy="9.3" r="1.2" fill="${R}"/><circle cx="18.5" cy="12" r="1.2" fill="${K}"/>`,
 again:`<path d="M12 4A8 8 0 1 1 4.2 10" fill="none" stroke="${B}" stroke-width="3.2"/><path d="M13.5 0V8L7.5 4Z" fill="${B}"/><path d="M20 12A8 8 0 0 1 12 20" fill="none" stroke="${D}" stroke-width="3.2"/>`};
 const PIC={sword:'sword',fist:'fist',flask:'flask',equip:'shield',toss:'flask',avoid:'door',skull:'skull',door:'door',book:'deck',cup:'crown',pad:'shield',again:'deck'};
-const ico=(n,c='ic')=>`<img class="${c}" src="img/d097e173/i-${PIC[n]}.webp" alt="" draggable="false">`;
+const ico=(n,c='ic')=>`<img class="${c}" src="img/6e4fc4b1/i-${PIC[n]}.webp" alt="" draggable="false">`;
 
 /* ---------- buttons: the engine rewrites their contents, so the icon goes back in before the next paint ---------- */
 const KIND=[[/^Use/,'sword'],[/^Bare/,'fist'],[/^Equip/,'equip'],[/^Drink/,'flask'],[/^Discard/,'toss'],[/^Avoid/,'avoid']];
