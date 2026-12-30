@@ -7,7 +7,7 @@ html.home{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)));overf
   --top:calc(env(safe-area-inset-top,0px) + min(env(safe-area-inset-top,0px)*.5,28px))}
 html.home body{overflow:visible}
 html.home #app{position:fixed;inset:0;height:auto;overflow:hidden}
-#app{background:#0c2a2f;padding:var(--top) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+#app{background:#2c3237;padding:var(--top) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 dialog:not(#title){max-height:calc(100% - 24px - 2*var(--top))}
 #title .poster{padding-top:calc(clamp(18px,5vh,56px) + var(--top));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 @media (orientation:landscape) and (max-height:520px){#title .poster{padding:calc(14px + var(--top)) calc(28px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(28px + env(safe-area-inset-left,0px))}}

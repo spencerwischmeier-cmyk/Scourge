@@ -17,7 +17,8 @@ book:`<path d="M2 4.5C6 3 9.5 3.5 12 5.5V20.5C9.5 18.5 6 18 2 19.5Z" fill="${B}"
 cup:`<path d="M5.5 4.5H2.5C2.5 9 4 11 7 11.5M18.5 4.5H21.5C21.5 9 20 11 17 11.5" stroke="${P}" stroke-width="1.9" fill="none"/><path d="M5.5 2.5H18.5V8A6.5 6.5 0 0 1 5.5 8Z" fill="${O}"/><path d="M13.5 2.5H18.5V8A6.5 6.5 0 0 1 12 14.5C14 11 14.3 7 13.5 2.5Z" fill="${P}"/><path d="M10.7 14H13.3V18H10.7Z" fill="${P}"/><path d="M7 18H17V21.5H7Z" fill="${O}"/><path d="M12.5 18H17V21.5H12.5Z" fill="${P}"/>`,
 pad:`<path d="M6.5 6H17.5C21 6 23 13 22.5 17 22.2 19.5 19.5 19.8 18 17.5L16.5 15.5H7.5L6 17.5C4.5 19.8 1.8 19.5 1.5 17 1 13 3 6 6.5 6Z" fill="${B}"/><path d="M15 6H17.5C21 6 23 13 22.5 17 22.2 19.5 19.5 19.8 18 17.5L16.5 15.5H13C15 12.5 15.7 9.5 15 6Z" fill="${D}"/><path d="M7.5 8.5V13M5.25 10.75H9.75" stroke="${K}" stroke-width="1.7"/><circle cx="16.7" cy="9.3" r="1.2" fill="${R}"/><circle cx="18.5" cy="12" r="1.2" fill="${K}"/>`,
 again:`<path d="M12 4A8 8 0 1 1 4.2 10" fill="none" stroke="${B}" stroke-width="3.2"/><path d="M13.5 0V8L7.5 4Z" fill="${B}"/><path d="M20 12A8 8 0 0 1 12 20" fill="none" stroke="${D}" stroke-width="3.2"/>`};
-const ico=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const PIC={sword:'sword',fist:'fist',flask:'flask',equip:'shield',toss:'flask',avoid:'door',skull:'skull',door:'door',book:'deck',cup:'crown',pad:'shield',again:'deck'};
+const ico=(n,c='ic')=>`<img class="${c}" src="img/d097e173/i-${PIC[n]}.webp" alt="" draggable="false">`;
 
 /* ---------- buttons: the engine rewrites their contents, so the icon goes back in before the next paint ---------- */
 const KIND=[[/^Use/,'sword'],[/^Bare/,'fist'],[/^Equip/,'equip'],[/^Drink/,'flask'],[/^Discard/,'toss'],[/^Avoid/,'avoid']];
@@ -95,7 +96,7 @@ SC.on('draw',e=>{const S=e.state;
   life.style.setProperty('--beat',(1.9-1.2*q).toFixed(2)+'s');life.style.setProperty('--amp',(1.05+.17*q).toFixed(3))}
  const low=S.hp>0&&S.hp<=5;life.classList.toggle('low',low);life.classList.toggle('gone',S.hp<=0);vig.classList.toggle('on',low&&!S.over);
  if(e.progress!==lastProg){lastProg=e.progress;const p=Math.max(0,Math.min(1,e.progress));runner.style.transform=`translateX(${(p*100).toFixed(2)}%)`;steps.forEach((s,i)=>s.classList.toggle('on',(i+.5)/N<p))}
- for(const c of document.querySelectorAll('.card.live>.tag')){const t=c.textContent,n=t[0]==='−'?parseInt(t.slice(1),10):0;c.dataset.k=n?n>=S.hp?'dead':'hurt':t[0]==='+'?'heal':t==='Weapon'?'arm':'none'}
+ for(const c of document.querySelectorAll('.card.live>.tag')){const t=c.textContent,n=t[0]==='−'?parseInt(t.slice(1),10):0;c.dataset.k=n?n>=S.hp?'dead':'hurt':t[0]==='+'?'heal':t==='Equip'?'arm':'none'}
  [S.deck.length,S.discard.length].forEach((v,i)=>{if(nums[i]!==''&&nums[i]!==v&&!calm())$('l'+i*2).querySelector('b')?.animate([{transform:'translateY(-4px) scale(1.18)'},{transform:'none'}],{duration:220,easing:'ease-out'});nums[i]=v});
  const m=$('msg').textContent;if(m!==lastMsg){lastMsg=m;if(!calm()&&m)$('msg').animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:170,easing:'ease-out'})}
  if(banner){banner=false;const n=S.room.filter(x=>x!==null).length;flourish(n<4||S.need<3?'Last room':'Room '+S.no,e.tableTop/2)}

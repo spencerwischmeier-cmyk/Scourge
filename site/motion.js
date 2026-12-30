@@ -47,7 +47,7 @@ box.addEventListener('click',e=>{if(!acting)return;const c=e.target.closest('.ca
 /* ---------- small effects ---------- */
 function shadow(el,ms,delay,h=1,flip=0){const s=el.querySelector('.m-sh');if(!s)return;s.animate([{opacity:.12,transform:'none'},...(flip?[{opacity:.36,transform:`translate(${8*h}px,${22*h}px) scale(.3,.96)`,offset:.31}]:[]),{opacity:.4,transform:`translate(${9*h}px,${26*h}px) scale(.96)`,offset:.42},{opacity:.55,transform:'translate(1px,3px)',offset:.84},{opacity:0,transform:'none'}],{duration:ms,delay,easing:'ease-in-out'})}
 // a flat little cloud squeezed out at each lower corner
-const PUFF=[[4,-2,15,16,'#4d9c98'],[-5,-1,12,8,'#8fd0c6'],[12,1,9,27,'#8fd0c6'],[1,3,7,20,'#cfe9dd']];
+const PUFF=[[4,-2,15,16,'#5b656a'],[-5,-1,12,8,'#8f999c'],[12,1,9,27,'#8f999c'],[1,3,7,20,'#b9c0bf']];
 function dust(r,n=4,pow=1){const y=r.y+r.h-2;for(const s of [-1,1])for(let i=0;i<n;i++){const [ox,oy,D,far,col]=PUFF[i],d=D*pow*rnd(.85,1.15),x=r.x+r.w/2+s*(r.w/2+ox-3)-d/2,g=(q,up,z)=>`translate(${x+s*far*pow*q}px,${y+oy-d/2-up*pow}px) scale(${z})`;
  bit(lo,'m-b m-puff',`width:${d}px;height:${d*.8}px;background:${col}`,[{transform:g(0,0,.3),opacity:.9},{transform:g(.7,3,1.1),opacity:.75,offset:.4},{transform:g(1,9,.35),opacity:0}],{duration:rnd(320,430),easing:'cubic-bezier(.15,.7,.4,1)'})}}
 function glint(el,ms=420,delay=0,gold=''){const {o,end}=on(el,'m-glint '+gold,'<i></i>');const a=o.firstChild.animate([{transform:'translateX(0) skewX(-18deg)'},{transform:`translateX(${G.card*2}px) skewX(-18deg)`}],{duration:ms,delay,easing:'cubic-bezier(.45,.1,.4,1)',fill:'both'});a.onfinish=end}
@@ -100,7 +100,7 @@ let arms=[];const oldArms=w=>w===null?[]:arms;
 /* ---------- potions ---------- */
 const DROP='<svg viewBox="-10 -10 20 20" width="100%" height="100%" style="display:block"><circle r="9" fill="#d8412f"/><path d="M-9 0A9 9 0 0 1 5-7.500 11 11 0 0 0-6 6.700 9 9 0 0 1-9 0Z" fill="#ff8a72"/><circle cx="-3" cy="-4" r="1.800" fill="#f6efe0"/></svg>';
 const HEART='<svg viewBox="-10 -10 20 20" width="100%" height="100%" style="display:block"><use href="#sH" fill="#ff5a43"/><path d="M0 9C13-1 9-9 4.600-9 7-5 6 2 0 9Z" fill="#a82a22"/></svg>';
-function pour({el,amount}){const card=el.getBoundingClientRect(),app=top.getBoundingClientRect(),life=$('life').querySelector('svg').getBoundingClientRect(),bar=$('bar').getBoundingClientRect();
+function pour({el,amount}){const card=el.getBoundingClientRect(),app=top.getBoundingClientRect(),life=$('life').querySelector('svg').getBoundingClientRect(),bar=($('hpbar')||$('bar')).getBoundingClientRect();
  play(el,[{rotate:'0deg',scale:'1',translate:'0 0'},{rotate:'-6deg',scale:'1.05',translate:'0 -6px',offset:.45},{rotate:'4deg',scale:'1.03',translate:'0 -4px'}],{duration:230,easing:'ease-out',fill:'forwards'});fly(el,170,1000);
  // the red drains up and out of the card
  const {o,end}=on(el,'m-liq','<svg viewBox="0 0 100 140" preserveAspectRatio="none"><path d="M0 0H100V128Q88 138 75 128T50 128 25 128 0 128Z" fill="#ff5a43" opacity=".5"/><path d="M0 0H100V118Q88 128 75 118T50 118 25 118 0 118Z" fill="#d8412f" opacity=".4"/></svg>');
@@ -152,7 +152,7 @@ SC.on('draw',d=>{const first=!G;G=d;const c=els();
  if(p==='riffle')riffle(d.state.deck);
  if(p==='undo')moved.forEach(([i,was],n)=>{const el=c[i],room=d.state.room.includes(i);fly(el,room?165:60+n,300);
   play(el,[{rotate:'0deg',scale:'1',translate:'0 0'},{rotate:room?'-13deg':'-7deg',scale:'1.05',translate:'0 -14px',offset:.45},{rotate:'0deg',scale:'1',translate:'0 0'}],{duration:310,easing:'ease-in-out'});
-  if(room&&was)for(let g=1;g<4;g++)bit(lo,'m-b',`width:${d.card}px;height:${d.card*1.4}px;border-radius:7%;background:#8fd0c6;transform-origin:0 0`,[{transform:was,opacity:.34-g*.07},{transform:el.style.transform,opacity:0}],{duration:300,delay:g*38,easing:'cubic-bezier(.5,0,.2,1)'})});
+  if(room&&was)for(let g=1;g<4;g++)bit(lo,'m-b',`width:${d.card}px;height:${d.card*1.4}px;border-radius:7%;background:#aeb6b8;transform-origin:0 0`,[{transform:was,opacity:.34-g*.07},{transform:el.style.transform,opacity:0}],{duration:300,delay:g*38,easing:'cubic-bezier(.5,0,.2,1)'})});
  arms=d.state.weapon===null?[]:[d.state.weapon,...d.state.slain]});
 
 // first look at the table after the title screen: the room is already set, so replay its deal

@@ -23,9 +23,9 @@ Everything is in `site/`. There are no libraries and no build step: open it thro
 
 - `game.js` rules, saving, input and layout
 - `bus.js` events between the rules and the visuals
-- `art.js` card art
-- `scene.js`, `scene.css` the dungeon
-- `combat.js`, `combat.css` attacks and hits
+- `art.js` the cards: names, pictures, text
+- `battle.js`, `battle.css` the battle scene, every attack, and the painted look
+- `img/` paintings (made with ElevenLabs image generation, then cut out)
 - `motion.js`, `motion.css` dealing, shuffling, equipping and drinking
 - `audio.js`, `audio-data.js`, `audio/` music and sound effects (made with ElevenLabs)
 - `ui.js`, `ui.css` health die, buttons, menus and end screens
