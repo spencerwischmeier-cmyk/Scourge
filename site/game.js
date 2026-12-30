@@ -42,25 +42,25 @@ synth.tick=()=>tone(700,.05,{v:.05});
 function rumble(t,s){if(!pad)return;for(const g of navigator.getGamepads?.()||[])g?.vibrationActuator?.playEffect?.('dual-rumble',{duration:t,strongMagnitude:s,weakMagnitude:s}).catch?.(()=>{})}
 
 /* ---------- drawing ---------- */
-let cols=2,small=false;
+let cols=2,small=false,tight=false;
 function place(i,x,y,s,z,up,rot=0){const e=els[i];e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`+(rot?` rotate(${rot}deg)`:'');e.style.zIndex=z;e.classList.toggle('up',up)}
 function draw(){
- const st=$('stage'),W=st.clientWidth,H=st.clientHeight,P=12,here=live(),n=here.length,wide=W/H>1.2;cols=4;
+ const st=$('stage'),W=st.clientWidth,H=st.clientHeight,sr=st.getBoundingClientRect(),hd=document.querySelector('header').getBoundingClientRect(),ab=$('acts').getBoundingClientRect(),here=live(),n=here.length,wide=W/H>1.2,over=wide&&ab.top<sr.bottom-5,inset=over?0:Math.max(0,hd.bottom-sr.top),P=over?Math.max(8,hd.left-sr.left-6):12,RR=over?ab.left-sr.left-12:W-P,slim=over&&W<760;cols=4; // over: sideways phone, controls float in the corners
  // small piles along the bottom; the room is a fanned hand above them (beside them on a wide screen)
- const sw=wide?Math.min(110,H*.155,W*.09):Math.max(46,Math.min(84,W*.145,H*.105)),sh=sw*1.4,c=wide?Math.min(170,H*.3,(W-P*2-sw*3.75-24)/3.6):Math.max(72,Math.min(170,(W-16)/3.58,H*.19)),ch=c*1.4,k=sw/c,hs=(small=c<90)?'':' health';
+ const sw=wide?Math.min(110,H*.155,W*.09):Math.max(46,Math.min(84,W*.145,H*.105)),sh=sw*1.4,L1=P+sw*2.75+12,c=wide?Math.min(170,H*(over?.265:.3),(RR-(slim?0:sw+12)-L1)/(over?2.7:3.6)):Math.max(72,Math.min(170,(W-16)/3.58,H*.19)),ch=c*1.4,k=sw/c;tight=slim;
  st.style.setProperty('--c',c+'px');
- const cy=H-sh-25,xl=P,xw=xl+sw+(wide?12:22),xr=W-P-sw,hy=wide?H-ch-13:cy-ch-13,L0=wide?xw+sw*1.75:8,R0=wide?xr-12:W-8,room=R0-L0-c,step=n>1?Math.min(c*.93,room/(n-1)):0,hx=(L0+R0-c-step*(n-1))/2,ty=hy-6;
+ const cy=H-sh-(over?14:10),yr=slim?cy-sh-26:cy,xl=P,xw=xl+sw+(wide?12:22),xr=slim?P:RR-sw,hy=wide?H-ch-13:cy-ch-13,L0=wide?xw+sw*1.75:8,R0=slim?RR:wide?xr-12:W-8,room=R0-L0-c,step=n>1?Math.min(c*.93,room/(n-1)):0,hs=(small=c<90||n>1&&step<c*.84)?'':' health',hx=(L0+R0-c-step*(n-1))/2,ty=hy-6;
  S.deck.forEach((id,i)=>{const m=S.deck.length-1-i,o=Math.min(m*.22,6);place(id,xl+o*.35,cy-o,k,m+1,false)});
- S.discard.forEach((id,i)=>{const q=((id*37)%7-3)*.7;place(id,xr+q,cy+q*.5,k,i+1,true)});
+ S.discard.forEach((id,i)=>{const q=((id*37)%7-3)*.7;place(id,xr+q,yr+q*.5,k,i+1,true)});
  if(S.weapon!==null){place(S.weapon,xw,cy,k,60,true);const space=(wide?L0-10:xr-14)-xw-sw,sp=Math.min(sw*.34,space/Math.max(1,S.slain.length));S.slain.forEach((id,i)=>place(id,xw+sp*(i+1),cy+4,k,61+i,true))}
  const chosen=sel>=0&&S.room[sel]!==null&&!busy?here.indexOf(S.room[sel]):-1,big=wide?1.22:1.3;
  here.forEach((id,i)=>{const t=i-(n-1)/2,x=hx+step*i;if(i===chosen){const up=Math.min(wide?ch*(big-1)+2:ch*(big-1)*.62,hy-4);place(id,Math.max(3,Math.min(W-c*big-3,x-c*(big-1)/2)),hy-up,big,150,true);return}
   const push=chosen<0?0:Math.sign(i-chosen)*c*.09;place(id,x+push-t*c*.012,hy+t*t*c*.028,1,120+i,true,t*3.1)});
- [[0,xl],[1,xw],[2,xr]].forEach(([i,x])=>{Object.assign($('s'+i).style,{left:x+'px',top:cy+'px',width:sw+'px',height:sh+'px'})});
- const L=(i,x,w,h)=>{const l=$('l'+i);l.style.left=x+'px';l.style.width=w+'px';l.style.top=cy+sh+3+'px';l.innerHTML=h};
+ [[0,xl],[1,xw],[2,xr]].forEach(([i,x])=>{Object.assign($('s'+i).style,{left:x+'px',top:(i===2?yr:cy)+'px',width:sw+'px',height:sh+'px'})});
+ const L=(i,x,w,h)=>{const l=$('l'+i);l.style.left=x+'px';l.style.width=w+'px';l.style.top=(i===2?yr:cy)+sh-16+'px';l.innerHTML=h&&`<span>${h}</span>`};
  const lk=lastKill();
  L(0,xl-6,sw+12,`<b>${S.deck.length}</b>`);L(2,xr-6,sw+12,`<b>${S.discard.length}</b>`);
- L(1,xw,(wide?L0:xr)-xw-6,S.weapon===null?'':lk===null?(wide?'<b>Any foe</b>':'Works on <b>any monster</b>'):S.strict&&lk<=2?'<b>Worn out</b>':wide?`Up to <b>${RK(S.strict?lk-1:lk)}</b>`:`Works on <b>${RK(S.strict?lk-1:lk)} or lower</b>`);$('l1').style.textAlign='left';
+ L(1,xw,(wide?L0:xr)-xw-2,S.weapon===null?'':lk===null?(wide?'<b>Any foe</b>':'Works on <b>any monster</b>'):S.strict&&lk<=2?'<b>Worn out</b>':wide?`Up to <b>${RK(S.strict?lk-1:lk)}</b>`:`Works on <b>${RK(S.strict?lk-1:lk)} or lower</b>`);$('l1').style.textAlign='left';
  // cards you can pick
  els.forEach((e,id)=>{const i=S.room.indexOf(id),on=i>=0&&!S.over&&!busy&&!roomDone();e.classList.toggle('live',on);e.classList.toggle('sel',on&&i===sel);e.tabIndex=on?0:-1;e.setAttribute('aria-hidden',String(i<0));
   if(i>=0){const d=DECK[id],t=isM(d)?armed(d.v)?-dmg(d,true):-d.v:d.s==='H'?S.potion?0:Math.min(20-S.hp,d.v):null,tx=t===null?'Equip':d.s==='H'?S.potion?small?'0':'No effect':t===0?small?'0':'Full health':'+'+t+hs:t===0?small?'0':'No damage':'−'+-t+hs;e.lastChild.textContent=tx;e.setAttribute('aria-label',`${RK(d.v)} of ${SUIT[d.s]}, ${isM(d)?'monster':d.s==='D'?'weapon':'potion'}. ${tx}`)}});
@@ -70,7 +70,7 @@ function draw(){
  [...$('bar').children].forEach((b,i)=>{b.className=i<S.hp?(dl<0&&i>=S.hp+dl?'lose':'on'):dl>0&&i<S.hp+dl?'gain':''});
  $('undo').disabled=!undo.length||busy;
  bar(A);
- emit('draw',{state:S,sel,busy,preview:dl,card:c,small:k,tableTop:ty,W,H,progress:1-S.deck.length/44,cost:id=>{const d=DECK[id];return isM(d)?dmg(d,armed(d.v)):null}})}
+ emit('draw',{state:S,sel,busy,preview:dl,card:c,small:k,tableTop:ty,W,H,inset,over,progress:1-S.deck.length/44,cost:id=>{const d=DECK[id];return isM(d)?dmg(d,armed(d.v)):null}})}
 const G={x:'<path d="M2 2 12 12M12 2 2 12"/>',s:'<rect x="2" y="2" width="10" height="10"/>',t:'<path d="M7 2 13 12H1Z"/>'},gl=k=>`<span class="g"><svg viewBox="0 0 14 14">${G[k]}</svg></span>`;
 function actions(id){const c=DECK[id];
  if(c.s==='D')return{msg:S.weapon===null?`${name(c)} takes ${c.v} off a monster's attack.`:`Your ${name(DECK[S.weapon])} (${DECK[S.weapon].v}) will be discarded.`,list:[{t:'Equip '+name(c),s:S.weapon===null?'Becomes your weapon':'Replaces '+name(DECK[S.weapon]),d:0,w:false}]};
@@ -85,7 +85,7 @@ function bar(A){const a1=$('a1'),a2=$('a2'),left=S.need-S.faced;
  else{$('msg').textContent=S.over||busy||roomDone()?'':S.faced?`Face ${left} more card${left>1?'s':''}. ${S.need===3?'The last one follows you.':''}`:S.need<3||live().length<4?`Last room. Face every card.`:S.avoided?'You avoided the last room, so face three of these.':'Tap a card. Face three of the four, or avoid the room.';a1.hidden=true}
  // avoid button fills the free place
  const av=canAvoid()&&!busy;a2.hidden=!!A&&!av;a2.disabled=!av;a2.onclick=avoid;a2.classList.toggle('wide',!A);a1.classList.toggle('wide',!!A&&!av);
- lab(a2,'t',{t:'Avoid room',s:av?'All four go to the bottom':S.avoided&&S.faced===0?"Can't avoid twice in a row":'Too late, you started it'})}
+ lab(a2,'t',{t:'Avoid room',s:av?A||tight?'Skip all four':'All four go to the bottom':S.avoided&&S.faced===0?"Can't avoid twice in a row":'Too late, you started it'})}
 function pop(t,col,id){const p=$('pop'),q=SC.spot();p.textContent=t;p.style.color=col;p.style.left=q.x+'px';p.style.top=q.y+'px';p.classList.remove('go');void p.offsetWidth;p.classList.add('go')}
 
 /* ---------- play ---------- */

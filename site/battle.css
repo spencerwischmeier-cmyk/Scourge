@@ -136,3 +136,35 @@ body .pg h3,body label.row{border-color:#3a4146!important}.row input{background:
 /* cards settle like something with weight */
 @supports (transition-timing-function:linear(0,1)){#cards{--mt:.52s;--me:linear(0.000,0.056,0.184,0.342,0.502,0.645,0.765,0.859,0.928,0.975,1.005,1.022,1.030,1.031,1.029,1.025,1.020,1.015,1.010,1.007,1.004,1.002,1.001,1.000,0.999,0.999,1);--ft:.42s}#cards .card.sel{--mt:.46s;--me:linear(0.000,0.062,0.207,0.385,0.563,0.720,0.846,0.940,1.003,1.041,1.059,1.063,1.058,1.049,1.037,1.026,1.017,1.009,1.003,0.999,0.997,0.996,0.996,0.996,0.997,0.998,1)}#cards .card .in{transition:transform var(--ft) var(--fe) var(--fd),scale .3s linear(0.000,0.052,0.178,0.341,0.513,0.674,0.811,0.920,1.000,1.053,1.083,1.094,1.093,1.083,1.068,1.052,1.036,1.022,1.011,1.002,0.996,0.993,0.991,0.991,0.992,0.993,1)}}
 #cards .card .tag{transition:opacity .18s}
+/* counts sit on the foot of each pile, so the piles can drop lower */
+#app .lbl{pointer-events:none;line-height:1;z-index:112}#app .lbl span{display:inline-block;padding:3px 9px;border-radius:12px;background:#0b0e10ee;box-shadow:0 0 0 1.5px #59605f}
+#app #l0 span,#app #l2 span{padding:0;box-shadow:none;background:none}
+#app #acts{padding:0 12px max(9px,calc(env(safe-area-inset-bottom,0px) - 15px))}#app #acts>div{gap:3px 10px}#msg{font-size:15.5px;line-height:1.2;min-height:39px!important}
+/* no top bar on a tall screen: the hall runs up behind the clock and the controls float on it */
+@media (orientation:portrait),(min-height:521px){
+#app{padding-top:0!important;position:relative}
+#app header{position:absolute;left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);top:var(--top,4px);height:56px;padding:0 8px 10px 76px;background:none;border:0;box-shadow:none;pointer-events:none}
+#app header .ico{pointer-events:auto}#app #life{top:var(--top,4px);height:56px}#life .hpw{margin-top:-1px}
+#app header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#app #roomno{margin-left:2px;padding:0 0 2px;font-size:23px;color:var(--bone);text-shadow:0 2px 0 #000,0 0 10px #000}
+#app .ico:disabled::before{background:#1a1f22b0!important}
+#way{bottom:-1px}#way .steps{border-color:#8b9390}#way .steps i{background:#7b8483}
+.fog{background:linear-gradient(#06090be0,#06090ba6 var(--top,0px),#06090b00 calc(var(--top,0px) + 96px)),radial-gradient(90% 60% at 50% 40%,#0000 45%,#05080a88)}
+}
+/* sideways phone: the hall fills the whole screen, controls sit in the corners */
+@media (orientation:landscape) and (max-height:520px){
+#app{--lx:max(10px,calc(env(safe-area-inset-left,0px) - 25px));--rx:max(10px,calc(env(safe-area-inset-right,0px) - 33px));display:block!important;position:relative;padding:0!important}
+html.home #app{position:fixed}
+#app #stage{position:absolute;inset:0;border:0}
+#app header{position:absolute;left:var(--lx);top:7px;width:auto;height:46px;padding:0 0 0 64px!important;background:none;border:0;box-shadow:none;pointer-events:none;gap:2px}
+#app header .ico{pointer-events:auto;height:44px}
+#app header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#app #roomno{margin:0 10px 0 0;padding:0 0 13px;width:118px;font-size:20px;text-shadow:0 2px 0 #000,0 0 10px #000}
+#app #life{position:absolute;left:var(--lx);right:auto;top:5px;width:184px;height:50px;padding:0!important}#life .hpw{width:54px;height:54px;margin:0}#app #life #hp{top:12px;font-size:24px}
+#app #life #way{left:62px;right:4px;width:auto;bottom:7px}#way .steps i{width:3.5px;height:5px;background:#8b9390}#way .steps{border-color:#8b9390}
+#app #acts{position:absolute;right:var(--rx);bottom:max(9px,calc(env(safe-area-inset-bottom,0px) - 9px));width:clamp(164px,23vw,196px);display:block;padding:0;background:none;border:0;pointer-events:none}
+#app #acts>div{display:grid;gap:6px;grid-template-rows:none;align-content:end}#acts .btn{pointer-events:auto}#acts #a1,#acts #a2{height:47px;min-height:0;font-size:17px}#acts .btn small{font-size:13px}#acts .btn .ic{width:28px;height:28px}
+#msg{font-size:14px;line-height:1.18;min-height:34px!important;align-items:flex-end;text-shadow:0 1px 3px #000,0 0 8px #000;text-wrap:balance}
+#app .ico:disabled::before{background:#1a1f22b0!important}
+.fog{background:linear-gradient(#06090bb0,#06090b00 80px),radial-gradient(90% 70% at 50% 40%,#0000 50%,#05080a88)}
+}

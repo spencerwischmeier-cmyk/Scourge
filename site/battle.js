@@ -27,13 +27,13 @@ function drawHero(){const f=frameNow(),A=cell(f.a);if(!A.t.id){PUP.draw(ME,still
  if(xf>0&&old){const O=cell(old.a);if(O.t.id){PUP.draw(ME,O,A,1-xf/75);return}}PUP.draw(ME,A,f.b&&cell(f.b),f.m||0)}
 
 /* ---------- sizes: everything hangs off the ground line ---------- */
-function measure(d){const {W,H,tableTop:T}=d,wide=W/H>1.2,plate=wide?24:44,g=T-plate,sky=wide?20:24,tall=Math.max(60,g-sky),hh=Math.min(tall*(wide?.9:.74),W*(wide?.3:.42),330),hx=wide?W*.24:Math.max(hh*.44,W*.2),x0=wide?W*.42:W*.4,x1=W-(wide?14:4);
- return{W,H,T,g,sky,tall,hh,hx,x0,x1,wide,pw:Math.min(150,hh*(wide?.8:.86))}}
+function measure(d){const {W,H,tableTop:T,inset=0,over:side}=d,wide=W/H>1.2,plate=wide?24:44,g=T-plate,sky=inset+(side?27:wide?20:28),tall=Math.max(60,g-sky),hh=Math.min(tall*(side?.88:wide?.9:.74),W*(wide?.3:.47),330),hx=side?W*.27:wide?W*.24:Math.max(hh*.44,W*.2),x0=wide?W*.42:W*.4,x1=W-(side?22:wide?14:4);
+ return{side,W,H,T,g,sky,tall,hh,hx,x0,x1,wide,pw:Math.min(150,hh*(wide?.8:.86))}}
 function lay(){const h=Math.max(F.W*.78,F.H*(F.wide?1:.86)),top=Math.min(0,F.g-F.tall*.1-h*.59);
  for(const b of bgs)Object.assign(b.style,{top:top+'px',height:h+'px',width:h*4/3+'px',left:(F.W-h*4/3)/2+'px'});
  world.style.setProperty('--floor',Math.min(F.H,F.T+(F.wide?10:40))+'px');
  hero.style.transform=`translate(${F.hx}px,${F.g}px)`;ME.tx=F.hx;ME.ty=ME.gy=F.g;ME.th=F.hh*RK;if(ME.fresh!==0){ME.x=ME.tx;ME.y=ME.ty;ME.h=ME.th;ME.a=1;ME.fresh=0}hero.style.setProperty('--h',F.hh+'px');hero.style.setProperty('--pw',F.pw+'px')}
-const SPOT={1:[[.52,0]],2:[[.24,0],[.74,.55]],3:[[.17,.05],[.5,1],[.82,.15]],4:[[.13,.1],[.39,1],[.64,0],[.88,.9]]},SIZE={1:1,2:.8,3:.68,4:.6};
+const SPOT={1:[[.52,0]],2:[[.24,0],[.74,.55]],3:[[.17,.05],[.5,1],[.82,.15]],4:[[.13,.1],[.39,1],[.64,0],[.88,.9]]},SIZE={1:1,2:.82,3:.74,4:.67};
 function heightOf(c){const k=(c.v-2)/12;return F.tall*(c.v>10?.74+.06*(c.v-10):.36+.36*k)}
 const PH={},fit=(c,h,mw)=>Math.min(h,mw/(PH[key(c)]||1));
 const SHAPE={S2:1.94,S3:1.304,S4:.831,S5:1.429,S6:1.077,S7:.857,S8:.898,S9:1.029,S10:.94,S11:.955,S12:.85,S13:1.037,S14:1.072,C2:1.414,C3:1.386,C4:1.395,C5:1.183,C6:1.08,C7:1.269,C8:.979,C9:1.007,C10:1.022,C11:1.058,C12:.997,C13:.953,C14:1.019};Object.assign(PH,SHAPE);
@@ -48,7 +48,7 @@ function crowd(enter){const S=G.state,ids=S.room.filter(i=>i!==null&&isM(SC.deck
  const order=[...show].sort((a,b)=>SC.deck[a].v-SC.deck[b].v),slots=sp.map((q,i)=>[q,i]).sort((a,b)=>a[0][1]-b[0][1]);
  order.forEach((id,i)=>{let n=nodes.get(id);const isNew=!n;if(isNew){n=monster(id);nodes.set(id,n)}
   const c=n.card,pick=id===chosen,[q]=slots[i],fly=FLY[key(c)],p=n.p;
-  let x=pick?F.x0+ZW*.54:F.x0+ZW*q[0];const y=F.g-(fly?F.tall*(pick?.05:.07):0)-(pick?0:q[1]*F.tall*.13),mw=ZW*(pick?.98:show.length>2?.5:show.length>1?.66:.98),hgt=fit(c,heightOf(c)*(pick?1:sz*(1-.1*q[1])),mw);x=Math.min(x,F.x1-hgt*PH[key(c)]*.47);
+  let x=pick?F.x0+ZW*.54:F.x0+ZW*q[0];const y=F.g-(fly?F.tall*(pick?.05:.07):0)-(pick?0:q[1]*F.tall*(show.length>2&&!F.wide?.25:.15)),mw=ZW*(pick?.98:show.length>2?.6:show.length>1?.74:.98),hgt=fit(c,heightOf(c)*(pick?1:(F.side&&show.length>1?sz+.1:sz)*(1-.1*q[1])),mw);x=Math.min(x,F.x1-hgt*PH[key(c)]*.47);
   n.style.setProperty('--h',hgt.toFixed(1)+'px');n.style.setProperty('--mw',mw.toFixed(1)+'px');n.style.zIndex=pick?50:10+Math.round((1-q[1])*10)+i;n.classList.toggle('pick',pick);n.classList.toggle('dim',chosen!==null&&!pick);n.at=[x,y,hgt];
   p.z=pick?40:10+Math.round((1-q[1])*10)-1;p.tx=x;p.ty=y+(fly?-hgt*.4:0);p.gy=y+(fly?F.tall*.05:0);p.th=hgt;p.tdim=chosen!==null&&!pick?1:0;p.ly=y;p.lt??=y;
   // newcomers come in with the scenery, one after another

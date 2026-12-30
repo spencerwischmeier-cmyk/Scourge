@@ -99,7 +99,7 @@ SC.on('draw',e=>{const S=e.state;
  for(const c of document.querySelectorAll('.card.live>.tag')){const t=c.textContent,n=t[0]==='−'?parseInt(t.slice(1),10):0;c.dataset.k=n?n>=S.hp?'dead':'hurt':t[0]==='+'?'heal':t==='Equip'?'arm':'none'}
  [S.deck.length,S.discard.length].forEach((v,i)=>{if(nums[i]!==''&&nums[i]!==v&&!calm())$('l'+i*2).querySelector('b')?.animate([{transform:'translateY(-4px) scale(1.18)'},{transform:'none'}],{duration:220,easing:'ease-out'});nums[i]=v});
  const m=$('msg').textContent;if(m!==lastMsg){lastMsg=m;if(!calm()&&m)$('msg').animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:170,easing:'ease-out'})}
- if(banner){banner=false;const n=S.room.filter(x=>x!==null).length;flourish(n<4||S.need<3?'Last room':'Room '+S.no,e.tableTop/2)}
+ if(banner){banner=false;const n=S.room.filter(x=>x!==null).length;flourish(n<4||S.need<3?'Last room':'Room '+S.no,(e.tableTop+(e.inset||0))/2)}
 });
 
 /* ---------- title ---------- */
